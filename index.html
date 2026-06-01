@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRISM — Self Assessment</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#F8F7F4;color:#2C2C2A;min-height:100vh;display:flex;justify-content:center;padding:2rem 1rem}
+  .wrap{width:100%;max-width:600px}
+  .top-badge{display:inline-flex;align-items:center;gap:6px;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:14px;letter-spacing:0.8px;text-transform:uppercase}
+  .card{background:#fff;border:0.5px solid #E0DED8;border-radius:16px;padding:1.75rem;margin-bottom:1rem}
+  .intro-title{font-size:24px;font-weight:500;color:#2C2C2A;margin-bottom:8px;line-height:1.3}
+  .intro-sub{font-size:14px;color:#5F5E5A;line-height:1.7;margin-bottom:1.25rem}
+  .pillars-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem}
+  .chip{font-size:12px;padding:4px 12px;border-radius:20px;font-weight:500}
+  .prog-wrap{background:#EEEDFE;border-radius:20px;height:5px;margin-bottom:6px}
+  .prog-bar{height:5px;border-radius:20px;background:#7F77DD;transition:width 0.4s ease}
+  .prog-label{font-size:12px;color:#888780;margin-bottom:1.25rem}
+  .q-meta{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .q-text{font-size:17px;font-weight:500;color:#2C2C2A;line-height:1.55;margin-bottom:1.25rem}
+  .options{display:flex;flex-direction:column;gap:8px}
+  .opt{background:#F8F7F4;border:0.5px solid #E0DED8;border-radius:10px;padding:13px 16px;text-align:left;cursor:pointer;font-size:14px;color:#2C2C2A;line-height:1.55;transition:all 0.15s;width:100%;font-family:inherit}
+  .opt:hover{background:#fff;border-color:#B4B2A9}
+  .opt.selected{background:#EEEDFE;border-color:#7F77DD;color:#3C3489}
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.25rem}
+  .btn-primary{background:#2C2C2A;color:#fff;border:none;border-radius:10px;padding:11px 28px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:opacity 0.15s}
+  .btn-primary:disabled{opacity:0.3;cursor:not-allowed}
+  .btn-primary.full{width:100%;padding:14px}
+  .btn-back{background:transparent;border:0.5px solid #E0DED8;border-radius:10px;padding:11px 18px;font-size:14px;color:#888780;cursor:pointer;font-family:inherit}
+  .result-hero{border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;text-align:center}
+  .result-eyebrow{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;opacity:0.75}
+  .result-title{font-size:26px;font-weight:500;margin-bottom:10px;line-height:1.3}
+  .result-desc{font-size:14px;line-height:1.7;opacity:0.9}
+  .section-label{font-size:12px;font-weight:600;color:#888780;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px}
+  .scores-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.25rem}
+  .score-item{background:#F8F7F4;border-radius:10px;padding:10px 12px}
+  .score-name{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:7px}
+  .score-bar-wrap{background:#E0DED8;border-radius:20px;height:6px;margin-bottom:5px}
+  .score-bar{height:6px;border-radius:20px;transition:width 0.8s ease}
+  .score-pct{font-size:12px;color:#888780}
+  .insight-box{background:#F8F7F4;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
+  .insight-title{font-size:13px;font-weight:600;color:#2C2C2A;margin-bottom:5px}
+  .insight-body{font-size:13px;color:#5F5E5A;line-height:1.7}
+  .ib-box{background:#E1F5EE;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
+  .ib-label{font-size:11px;font-weight:600;color:#085041;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px}
+  .ib-text{font-size:13px;color:#085041;line-height:1.7}
+  .restart-btn{background:transparent;border:0.5px solid #E0DED8;border-radius:10px;padding:11px 20px;font-size:13px;color:#888780;cursor:pointer;width:100%;font-family:inherit}
+  .hidden{display:none}
+  @media(max-width:480px){
+    body{padding:1rem 0.75rem}
+    .card{padding:1.25rem}
+    .scores-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+<!-- INTRO -->
+<div id="intro-screen">
+  <div class="top-badge">PRISM · Self Assessment</div>
+  <div class="card">
+    <div class="intro-title">What kind of contributor are you?</div>
+    <div class="intro-sub">15 questions. No right or wrong answers — every option reflects a genuine, valuable way of working. Choose what feels most like you, not what sounds most impressive. The more honest you are, the more useful your result will be.</div>
+    <div class="pillars-row">
+      <span class="chip" style="background:#EEEDFE;color:#3C3489">P — Purpose</span>
+      <span class="chip" style="background:#E6F1FB;color:#0C447C">R — Reasoning</span>
+      <span class="chip" style="background:#E1F5EE;color:#085041">I — Influence</span>
+      <span class="chip" style="background:#FAEEDA;color:#633806">S — Presence</span>
+      <span class="chip" style="background:#FAECE7;color:#712B13">M — Management</span>
+    </div>
+    <button class="btn-primary full" onclick="startQuiz()">Begin the assessment</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-screen" class="hidden">
+  <div class="prog-wrap"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+  <div class="prog-label" id="prog-label">Question 1 of 15</div>
+  <div class="card">
+    <div class="q-meta" id="q-pillar"></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="q-options"></div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-back" id="btn-back" onclick="goBack()">Back</button>
+    <button class="btn-primary" id="btn-next" onclick="goNext()" disabled>Next</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="result-screen" class="hidden"></div>
+
+</div>
+<script>
+const PILLARS={
+  P:{name:'Purpose-led Thinking',color:'#EEEDFE',text:'#3C3489',bar:'#7F77DD',
+    desc:'You naturally ask why before you ask how. Before you act, you want to understand what the work is truly for — and that sense of intention gives everything you do more clarity and more weight.',
+    strength:'You bring meaning to your team\'s work. When things feel disconnected, you are the one who draws the thread back to the bigger picture.'},
+  R:{name:'Reasoning & Analysis',color:'#E6F1FB',text:'#0C447C',bar:'#378ADD',
+    desc:'You think in structures. You look for evidence, question what\'s assumed, and bring order to complexity — which makes you someone people naturally trust when a problem needs to be solved carefully.',
+    strength:'You bring rigour to decisions. When the room is moving fast, you are the one who slows things down just enough to get it right.'},
+  I:{name:'Influence Without Authority',color:'#E1F5EE',text:'#085041',bar:'#1D9E75',
+    desc:'You move people through understanding, not pressure. You listen before you speak, build trust through consistency, and find the version of the message that makes people genuinely want to act.',
+    strength:'You bring people with you. Where others push, you invite — and that difference is felt by everyone around you.'},
+  S:{name:'Executive Presence',color:'#FAEEDA',text:'#633806',bar:'#BA7517',
+    desc:'You show up prepared and grounded. Whether the moment is planned or unexpected, you carry your work with confidence — not because you perform certainty, but because you have done the inner work to earn it.',
+    strength:'You bring steadiness to uncertain moments. When the stakes rise, people look to you — and you are ready.'},
+  M:{name:'Conflict Management',color:'#FAECE7',text:'#712B13',bar:'#D85A30',
+    desc:'You stay present when things get hard. Rather than moving away from tension, you move toward it with curiosity — looking for the need underneath the noise and finding a path forward that everyone can walk.',
+    strength:'You bring resolution where others bring heat. Your willingness to stay in the difficult conversation is one of your most valuable qualities.'}
+};
+
+const QS=[
+  {p:'P',q:'When you are handed a new task at work, what tends to happen first for you?',
+   opts:['I want to understand where this fits in the bigger picture before I begin','I gather all the information I need so I can plan my approach carefully','I think about who else this involves and how to bring them along','I focus on delivering it well and letting the quality speak for itself']},
+  {p:'R',q:'You need to make a decision but the information available is incomplete. What feels most natural?',
+   opts:['I name my assumptions clearly and move forward with what I have','I take more time to gather what I need before committing to anything','I consult someone whose judgment I trust and factor in their perspective','I think about the human impact of each option and let that guide me']},
+  {p:'I',q:'A colleague is resistant to an idea you genuinely believe in. How do you tend to respond?',
+   opts:['I try to understand what is behind their resistance before I say anything more','I strengthen my case with more evidence and present it again clearly','I find a way to show them what is in it for them specifically','I give it space and let the idea prove itself over time']},
+  {p:'S',q:'Your senior leader asks for a spontaneous update on your work in a group setting. You:',
+   opts:['Speak to what you know with confidence and flag what you are still working through','Take a breath, organise your thoughts briefly, then deliver clearly','Offer a concise summary and invite questions — you work best in dialogue','Give an honest account of where things stand, including the complexity']},
+  {p:'M',q:'Two people you work with are in tension and it is beginning to affect the team. You:',
+   opts:['Try to understand what each person genuinely needs before doing anything','Create a clear space for them to address it directly with support','Give them time and check in with each person individually','Name the pattern you are noticing and raise it with the team openly']},
+  {p:'P',q:'When work feels most meaningful to you, what is usually true about it?',
+   opts:['I can see clearly how it connects to something larger than the task itself','I am solving a problem that genuinely needed solving','The people around me are invested and we are working toward something shared','I have the freedom to do it well and the result reflects real effort']},
+  {p:'R',q:'When you look at a complex report or dataset, what draws your attention first?',
+   opts:['What the numbers are actually telling us beneath the headline figure','What assumptions were made in how the data was framed or collected','What decisions this should inform and who needs to see it','What has shifted since the last time we looked at this']},
+  {p:'I',q:'You want to shift the direction of a project but you are not the decision maker. You:',
+   opts:['Build a case that speaks directly to what the decision maker cares about','Raise it in the right forum with the right people present','Start with one trusted ally and build support quietly from the inside','Document your perspective clearly and present it when the timing feels right']},
+  {p:'S',q:'How do you tend to prepare when you know a high-stakes conversation is coming?',
+   opts:['I think through the likely questions and prepare honest, specific answers','I make sure I know my material deeply enough to speak without notes','I think about the other person — what they need from this conversation','I remind myself of my own perspective so I stay grounded if it gets hard']},
+  {p:'M',q:'When conflict is directed at you and you feel the criticism is unfair, you tend to:',
+   opts:['Listen fully before responding — something in their concern might be valid','Separate what is factual from what is interpretive and address each calmly','Ask a clarifying question to make sure you understand what they actually mean','Acknowledge the tension first and then work toward what comes next']},
+  {p:'P',q:'Which of these most closely reflects how you think about ownership at work?',
+   opts:['Ownership means understanding why a task matters, not just completing it','Ownership means being accountable for outcomes even when things go wrong','Ownership means bringing others with you — not carrying everything alone','Ownership means doing your part exceptionally well so the whole moves forward']},
+  {p:'R',q:'A proposal is put forward in a meeting that you sense has a gap in its logic. You:',
+   opts:['Ask a question that surfaces the gap without shutting the idea down','Weigh it carefully and speak only once you are confident in your read','Acknowledge what is strong in the idea before naming what concerns you','Follow up privately with the person after the meeting']},
+  {p:'I',q:'When you need something from a team that does not report to you, your approach is usually to:',
+   opts:['Understand their current priorities first so your ask fits naturally into their flow','Be direct about what you need and why it matters to the shared goal','Build the relationship before the ask so trust is already in place','Frame the request in a way that makes it easy and clear for them to act on']},
+  {p:'S',q:'When something goes wrong in your area of work, your instinct is to:',
+   opts:['Communicate proactively — name what happened and what comes next','Understand the full picture before speaking so you can be accurate','Think about who is affected and address their concerns first','Own your part clearly and keep the conversation focused on resolution']},
+  {p:'M',q:'Which of these best describes how you experience conflict at work?',
+   opts:['I see it as a signal — something important is surfacing that deserves attention','I approach it as a problem to be solved — what is actually happening here','I feel it as a human moment — someone\'s need is not being met','I treat it as a communication gap — if we heard each other clearly, we would move forward']}
+];
+
+const answers=new Array(QS.length).fill(null);
+let current=0;
+
+function startQuiz(){
+  document.getElementById('intro-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  renderQ();
+}
+
+function renderQ(){
+  const q=QS[current];
+  const pil=PILLARS[q.p];
+  const meta=document.getElementById('q-pillar');
+  meta.textContent=pil.name;
+  meta.style.color=pil.text;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('prog-bar').style.width=(current/QS.length*100)+'%';
+  document.getElementById('prog-label').textContent='Question '+(current+1)+' of '+QS.length;
+  document.getElementById('btn-back').style.visibility=current===0?'hidden':'visible';
+  const btn=document.getElementById('btn-next');
+  btn.textContent=current===QS.length-1?'See my results':'Next';
+  btn.disabled=answers[current]===null;
+  const opts=document.getElementById('q-options');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'+(answers[current]===i?' selected':'');
+    b.textContent=o;
+    b.onclick=()=>selectOption(i);
+    opts.appendChild(b);
+  });
+}
+
+function selectOption(i){
+  answers[current]=i;
+  document.querySelectorAll('.opt').forEach((b,j)=>b.className='opt'+(j===i?' selected':''));
+  document.getElementById('btn-next').disabled=false;
+}
+
+function goNext(){
+  if(answers[current]===null)return;
+  if(current===QS.length-1){showResults();return;}
+  current++;renderQ();
+}
+
+function goBack(){
+  if(current===0)return;
+  current--;renderQ();
+}
+
+function calcScores(){
+  const weights=[4,3,2,1];
+  const totals={P:0,R:0,I:0,S:0,M:0};
+  const counts={P:0,R:0,I:0,S:0,M:0};
+  QS.forEach((q,i)=>{
+    if(answers[i]!==null){totals[q.p]+=weights[answers[i]];counts[q.p]++;}
+  });
+  const pct={};
+  Object.keys(totals).forEach(k=>{
+    pct[k]=counts[k]>0?Math.round((totals[k]/(counts[k]*4))*100):0;
+  });
+  return pct;
+}
+
+function showResults(){
+  document.getElementById('quiz-screen').classList.add('hidden');
+  const pct=calcScores();
+  const sorted=Object.entries(pct).sort((a,b)=>b[1]-a[1]);
+  const dom=sorted[0][0];
+  const grow=sorted[sorted.length-1][0];
+  const domP=PILLARS[dom];
+  const growP=PILLARS[grow];
+  const rs=document.getElementById('result-screen');
+  rs.classList.remove('hidden');
+
+  const barsHTML=Object.entries(pct).map(([k,v])=>{
+    const p=PILLARS[k];
+    return `<div class="score-item">
+      <div class="score-name" style="color:${p.text}">${k} — ${p.name.split(' ')[0]}</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:${v}%;background:${p.bar}"></div></div>
+      <div class="score-pct">${v}%</div>
+    </div>`;
+  }).join('');
+
+  rs.innerHTML=`
+    <div class="top-badge">Your PRISM Profile</div>
+    <div class="card">
+      <div class="result-hero" style="background:${domP.color}">
+        <div class="result-eyebrow" style="color:${domP.text}">Your dominant pillar</div>
+        <div class="result-title" style="color:${domP.text}">${domP.name}</div>
+        <div class="result-desc" style="color:${domP.text}">${domP.desc}</div>
+      </div>
+      <div class="section-label">Your full PRISM profile</div>
+      <div class="scores-grid">${barsHTML}</div>
+      <div class="insight-box">
+        <div class="insight-title">What this means for you in PRISM</div>
+        <div class="insight-body">${domP.strength} Your growth pillar is <strong style="color:${growP.text}">${growP.name}</strong> — not because you lack it, but because this is where the program will open the most new ground for you.</div>
+      </div>
+      <div class="ib-box">
+        <div class="ib-label">Your icebreaker prompt</div>
+        <div class="ib-text">Find someone in the room whose dominant pillar is different from yours. Ask them: <em>"What does showing up from your pillar actually look like on a good day at work?"</em> Then share yours.</div>
+      </div>
+      <button class="restart-btn" onclick="restartQuiz()">Retake the assessment</button>
+    </div>`;
+}
+
+function restartQuiz(){
+  answers.fill(null);current=0;
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('result-screen').innerHTML='';
+  document.getElementById('intro-screen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
